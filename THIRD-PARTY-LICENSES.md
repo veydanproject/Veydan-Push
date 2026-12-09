@@ -129,7 +129,7 @@ copy of the server, next to its binary. It lists every crate of
 | flume | 0.12.0 | Apache-2.0 OR MIT |
 | fnv | 1.0.7 | Apache-2.0 OR MIT |
 | foldhash | 0.2.0 | Zlib |
-| form_urlencoded | 1.2.2 | MIT OR Apache-2.0 |
+| form_urlencoded | 1.2.3 | MIT OR Apache-2.0 |
 | fs_extra | 1.3.0 | MIT |
 | futures | 0.3.34 | MIT OR Apache-2.0 |
 | futures-channel | 0.3.34 | MIT OR Apache-2.0 |
@@ -202,11 +202,11 @@ copy of the server, next to its binary. It lists every crate of
 | mime | 0.3.17 | MIT OR Apache-2.0 |
 | mio | 1.2.3 | MIT |
 | negentropy | 0.5.2 | MIT |
-| nostr | 0.45.5 | MIT |
+| nostr | 0.45.10 | MIT |
 | nostr-database | 0.45.2 | MIT |
 | nostr-gossip | 0.45.1 | MIT |
 | nostr-memory | 0.45.2 | MIT |
-| nostr-sdk | 0.45.6 | MIT |
+| nostr-sdk | 0.45.7 | MIT |
 | nu-ansi-term | 0.50.3 | MIT |
 | num_cpus | 1.17.0 | MIT OR Apache-2.0 |
 | num-traits | 0.2.19 | MIT OR Apache-2.0 |
@@ -267,7 +267,7 @@ copy of the server, next to its binary. It lists every crate of
 | serde | 1.0.229 | MIT OR Apache-2.0 |
 | serde_core | 1.0.229 | MIT OR Apache-2.0 |
 | serde_derive | 1.0.229 | MIT OR Apache-2.0 |
-| serde_json | 1.0.151 | MIT OR Apache-2.0 |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 |
 | serde_path_to_error | 0.1.20 | MIT OR Apache-2.0 |
 | serde_spanned | 1.1.1 | MIT OR Apache-2.0 |
 | serde_urlencoded | 0.7.1 | MIT OR Apache-2.0 |
@@ -337,7 +337,7 @@ copy of the server, next to its binary. It lists every crate of
 | universal-hash | 0.5.1 | MIT OR Apache-2.0 |
 | universal-time | 0.3.1 | MIT |
 | untrusted | 0.9.0 | ISC |
-| url | 2.5.8 | MIT OR Apache-2.0 |
+| url | 2.5.9 | MIT OR Apache-2.0 |
 | utf-8 | 0.7.6 | MIT OR Apache-2.0 |
 | utf8_iter | 1.0.4 | Apache-2.0 OR MIT |
 | utf8parse | 0.2.2 | Apache-2.0 OR MIT |

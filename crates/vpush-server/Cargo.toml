@@ -11,6 +11,8 @@ build = "build.rs"
 [dependencies]
 vpush-proto = { workspace = true }
 veydan-denied = { workspace = true }
+# The provider of the TLS to the relays: ring, the hybrid of aws-lc-rs first.
+veydan-node = { workspace = true }
 anyhow = { workspace = true }
 axum = { workspace = true }
 serde = { workspace = true }

@@ -2,25 +2,28 @@
 # the read policy in front of a relay, was here until 0.5.1; since 0.6.0 it
 # is services/guard, Veydan-Guard.)
 #
-# Built on one crate of services/common (Veydan-Common): veydan-denied, the
-# keys the network denies, read here and by VGuard and VCloud alike. That is
-# the one path dependency that leaves this folder; a snapshot takes it from
+# Built on two crates of services/common (Veydan-Common): veydan-denied, the
+# keys the network denies, read here and by VGuard and VCloud alike, and
+# veydan-node for the crypto of the TLS to the relays of the project (the
+# hybrid post-quantum key exchange first, `pin::provider`). Those are the
+# path dependencies that leave this folder; a snapshot takes them from
 # Veydan-Common by tag.
 [workspace]
 resolver = "2"
 members = ["crates/vpush-proto", "crates/vpush-server", "crates/vpush"]
 
 [workspace.package]
-version = "0.8.0"
+version = "0.8.2"
 edition = "2021"
 publish = false
 authors = ["Veydan Project"]
-# PolyForm Perimeter 1.0.1, as the whole project: LICENSE is a copy of the
+# AGPL-3.0-only, as the whole project: LICENSE is a copy of the
 # monorepo's, here because this folder becomes the root of a repository.
 license-file = "LICENSE"
 
 [workspace.dependencies]
-veydan-denied = { git = "https://github.com/veydanproject/Veydan-Common", tag = "v0.1.1" }
+veydan-denied = { git = "https://github.com/veydanproject/Veydan-Common", tag = "v0.1.3" }
+veydan-node = { git = "https://github.com/veydanproject/Veydan-Common", tag = "v0.1.3" }
 vpush-proto = { path = "crates/vpush-proto" }
 vpush-server = { path = "crates/vpush-server" }
 
@@ -46,7 +49,7 @@ async-trait = "0.1"
 nostr = { version = "0.45", default-features = false, features = ["std", "os-rng"] }
 # The API of nostr-sdk changes with every release: the version is pinned, and
 # the server reaches it through one module (watch/relay.rs).
-nostr-sdk = { version = "=0.45.6", default-features = false, features = ["ring", "rustls-tls-webpki-roots"] }
+nostr-sdk = { version = "=0.45.7", default-features = false, features = ["ring", "rustls-tls-webpki-roots"] }
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
 sqlx = { version = "0.9", default-features = false, features = ["sqlite", "runtime-tokio", "migrate", "macros"] }
 

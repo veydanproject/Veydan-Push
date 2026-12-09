@@ -1051,10 +1051,17 @@ async fn what_is_no_mark_is_passed_over_and_the_fifth_tag_is_not_read() {
     let pipeline = server.pipeline();
 
     // An event of the group with the `gp` tags `tags` makes of the mark of
-    // the group.
+    // the group. The signer is drawn again until its mark holds a letter: a
+    // mark of digits alone (16 hex digits, one draw in about 1 900) is the
+    // same in capitals, and the shouted one would be a true mark.
     let with = |tags: fn(String) -> Vec<String>| {
-        let signer = Keys::generate();
-        let mark = mark_of(&push_key(GROUP), &signer.public_key().to_hex()).unwrap();
+        let (signer, mark) = loop {
+            let signer = Keys::generate();
+            let mark = mark_of(&push_key(GROUP), &signer.public_key().to_hex()).unwrap();
+            if mark.bytes().any(|b| b.is_ascii_alphabetic()) {
+                break (signer, mark);
+            }
+        };
         let mut all = vec![Tag::parse(["h", GROUP]).unwrap()];
         all.extend(tags(mark).iter().map(|value| Tag::parse(["gp", value.as_str()]).unwrap()));
         EventBuilder::new(Kind::from(9u16), "sealed").tags(all).finalize(&signer).unwrap()

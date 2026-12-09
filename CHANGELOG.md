@@ -3,6 +3,32 @@
 Versions of VPush are its own and do not follow the app. Tags are
 `v<version>`.
 
+## 0.8.2 — the TLS to the relays offers a post-quantum key exchange
+
+- The connections the server opens to the relays it watches offer the
+  hybrid post-quantum key exchange `X25519MLKEM768` (X25519 with
+  ML-KEM-768, NIST FIPS 203) first, an X25519 share beside it: a relay
+  that knows the hybrid agrees on it, any other on X25519 in the same round
+  trip. What is recorded of those connections today cannot be opened later
+  with a quantum computer. The provider is the one of the pinned TLS of
+  Veydan Common (`veydan-node::pin::provider`, ring with the hybrid of
+  aws-lc-rs), so VPush is built on Veydan Common 0.1.3. The pushes to
+  Apple and Google are as they were.
+- Built on nostr 0.45.10 and nostr-sdk 0.45.7 (were 0.45.5 and 0.45.6,
+  withdrawn by their authors): the library compares the authentication
+  code of a NIP-44 payload in constant time. Nothing else changed.
+
+## 0.8.1 — the licence is the AGPL
+
+- VPush is free and open-source software under the GNU Affero General
+  Public License, version 3 (`AGPL-3.0-only`), like every part of Veydan:
+  `LICENSE` is the text, `NOTICE.md` holds the copyright, the additional
+  terms (the name and the logos stay with Veydan Project) and the commercial
+  licence, `LICENSE-SUMMARY.md` says it in short. The versions before this
+  one stay under the PolyForm Perimeter License 1.0.1.
+- Built on Veydan Common 0.1.2, the same code under the same licence.
+  Nothing the server does changed.
+
 ## 0.8.0 — VoIP pushes for calls on iOS
 
 - The channel of APNs takes an optional `voip_token` beside `token`

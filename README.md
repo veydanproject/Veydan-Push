@@ -6,9 +6,11 @@ wakes their devices when something arrives for them.
 The server never sees message contents. It sees that an encrypted event
 addressed to a user appeared on a relay, and tells the user's device.
 
-**State: 0.5.0.** Devices register, relays are watched, and a message on a
-relay becomes a push through FCM that the phone opens itself. What is
-ahead: commands of the admin by direct message, UnifiedPush.
+Devices register, relays are watched, and a message on a relay becomes a
+push the phone opens itself: through FCM on Android, through APNs on the
+iPhone (and a VoIP push for an incoming call). A server of one's own, which
+holds no key of the apps of Veydan, wakes them through a push server of the
+network acting as a gateway.
 
 ## Layout
 
@@ -24,9 +26,7 @@ spec/                 the protocol for clients, and how to run the server
 
 The protocol a client speaks is in [spec/protocol.md](spec/protocol.md);
 running, logging and every setting are in
-[spec/operations.md](spec/operations.md). VGuard, the read policy of a
-relay, was built and shipped with VPush until 0.5.1; since 0.6.0 it is a
-repository of its own, [Veydan-Guard](https://github.com/veydanproject/Veydan-Guard).
+[spec/operations.md](spec/operations.md).
 
 ## Working on it
 
@@ -70,10 +70,14 @@ make server-ctl ARGS="log set relay=debug --for 15m"
 
 ## Licence
 
-VPush is under the PolyForm Perimeter License 1.0.1, the licence of every
-part of Veydan: [LICENSE](LICENSE) is the text that counts, and
+VPush is free and open-source software under the GNU Affero General Public
+License, version 3 (`AGPL-3.0-only`), the licence of every part of Veydan:
+[LICENSE](LICENSE) is the text that counts, [NOTICE.md](NOTICE.md) holds the
+copyright, the additional terms and the commercial licence, and
 [LICENSE-SUMMARY.md](LICENSE-SUMMARY.md) says it in short. In plain words:
 you may run the server, for yourself or for anyone, and read, build, change
-and share this source, as long as you do not use it to offer a product that
-competes with it. The crates the server is built from are listed with their
+and share this source; whoever runs a changed version for other people over
+a network gives them its source under the same licence. The crates the server is built from are listed with their
 licences in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
+
+Developed by Rookbeam Technologies LLC, USA

@@ -20,12 +20,20 @@ use crate::logging::{self, LogControl, Redactor};
 use crate::pipeline::{Pipeline, Waking};
 use crate::{api, version};
 
+/// The crypto of whoever in this process opens a TLS connection without
+/// naming the crypto it wants. The connections to relays are such:
+/// without it the first of them takes the process down. It is ring with
+/// the hybrid post-quantum key exchange `X25519MLKEM768` first and an
+/// X25519 share beside it (`veydan_node::pin::provider`): a relay of the
+/// project agrees on the hybrid, any other on X25519 in the same round
+/// trip. The pushes to Apple and Google name their own (`delivery::http`).
+pub fn install_tls() {
+    let _ = std::sync::Arc::unwrap_or_clone(veydan_node::pin::provider()).install_default();
+}
+
 /// Runs until SIGINT or SIGTERM.
 pub async fn serve(config_path: PathBuf) -> anyhow::Result<()> {
-    // Whoever in this process opens a TLS connection without naming the
-    // crypto it wants gets this one. The connections to relays are such:
-    // without this line the first of them takes the process down.
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    install_tls();
 
     let config = Config::load(&config_path)?;
     let format = config.log_format().map_err(anyhow::Error::msg)?;

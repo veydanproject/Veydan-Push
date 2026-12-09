@@ -74,8 +74,8 @@ policy = "allow_list"
 # A relay behind a gate: the key is kept in a file, never in this one, and
 # never in the address.
 #[[relays.allow]]
-#url = "wss://node-1.veydan.net"
-#api_key_file = "/opt/vpush/etc/secrets/node-1-relay.key"
+#url = "wss://relay.example.net"
+#api_key_file = "/opt/vpush/etc/secrets/relay.example.net.key"
 
 [limits]
 devices_per_pubkey = 10

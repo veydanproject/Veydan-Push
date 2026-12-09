@@ -64,7 +64,7 @@ The event:
 | `kind` | 27235 |
 | `created_at` | now; the server accepts 60 seconds either way |
 | `content` | empty |
-| tag `u` | the full address of the request, exactly: `https://vpush.veydan.net/v1/devices/phone-0001` |
+| tag `u` | the full address of the request, exactly: `https://push.example.org/v1/devices/phone-0001` |
 | tag `method` | `PUT`, `GET`, `DELETE`, `POST` |
 | tag `payload` | sha256 of the body, hex. Required when there is a body |
 | tag `nonce` | any random string, a new one for every request |
@@ -100,7 +100,7 @@ No authorization.
 { "version": "0.3.0",
   "apps": [ { "id": "net.veydan.mobile", "providers": ["fcm"] } ],
   "relays": { "policy": "allow_list",
-              "allowed": ["wss://node-1.veydan.net", "wss://nos.lol"] },
+              "allowed": ["wss://relay.example.net", "wss://nos.lol"] },
   "limits": { "devices_per_pubkey": 10, "relays_per_device": 16,
               "groups_per_device": 500, "registration_days": 30,
               "test_per_hour": 3, "max_body_bytes": 65536 } }
@@ -168,7 +168,7 @@ The answer ([golden/device_answer.json](../golden/device_answer.json)):
 ```json
 { "device_id": "phone-0001", "expires_at": 1792592000,
   "relays": [
-    { "url": "wss://node-1.veydan.net", "status": "pending" },
+    { "url": "wss://relay.example.net", "status": "pending" },
     { "url": "wss://relay.example.org", "status": "not_allowed",
       "detail": "this server does not watch this relay" } ] }
 ```
@@ -698,8 +698,8 @@ mark     = 86a8b9acabf6941d
 
 ## Denied keys
 
-The owner of the network can deny a key on every server it runs
-(Veydan Cloud, `services/cloud/spec/cloud-api.md` §14). A push server of
+The operator of a network can deny a key on every server it runs
+(through Veydan Cloud). A push server of
 the network reads the denied keys from a file vcloud lays beside its
 database (`denied_keys_file`, `spec/operations.md`), one key a line, and
 looks at it again once a minute. A request to `/v1/devices/…` signed by
@@ -712,7 +712,7 @@ denied.
 
 ## The gateway: a push for a server of one's own
 
-A private server (`services/server`, the kit) runs its own vpush, which
+A private server (installed by Veydan-Server) runs its own vpush, which
 watches its own relay only. It cannot wake a phone by itself: the token of
 FCM belongs to the app of Veydan, whose key only the push servers of the
 Veydan network hold. So the push server of the network can act as a
@@ -921,8 +921,8 @@ runs.
   relay, or reads its traffic inside, learns the keys that use this push
   server and the groups one of them is in, and so that these keys use
   it. The event itself stays sealed. The relays of the Veydan network
-  take VPush by the key of the peers, past their read policy
-  ([Veydan-Guard access rules](https://github.com/veydanproject/Veydan-Guard/blob/main/spec/vguard.md)); a relay of somebody else that gives wraps to their
+  take VPush by the key of the peers, past their read policy; a relay of
+  somebody else that gives wraps to their
   own key only cannot be watched at all (above).
 
 ### What it holds back, and cannot stop

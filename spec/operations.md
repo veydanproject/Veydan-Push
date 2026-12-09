@@ -302,7 +302,7 @@ After a change: `systemctl restart vpush`.
 
 ## The gateway
 
-A private server (the kit of `services/server`) cannot push to the apps of
+A private server (installed by Veydan-Server) cannot push to the apps of
 Veydan by itself: their tokens belong to the Firebase project of Veydan. A
 push server of the network can wake them on its behalf, as the **gateway**
 (`spec/protocol.md`, "The gateway"). A server is a gateway, or wakes its
@@ -340,7 +340,7 @@ the public half of the key as `gateway.sender`):
 [apps."net.veydan.chat"]
 
 [gateway]
-url = "https://eu-1-vpush.veydan.net"
+url = "https://push.example.org"
 key_file = "/opt/vpush/data/gateway.key"
 ```
 
@@ -642,10 +642,6 @@ not its members. The 64 that the most devices registered are tried, which
 keeps the key of the members among them; the devices that registered the
 others are told nothing of the group. The line is written for every event
 of such a group that carries a mark.
-
-After the migration to 0.3.0 no device has a push key for any group until
-its app registers again. Until then the events of its groups are `Nobody`,
-not `Unmarked`, and are not counted.
 
 ## A config from a newer release
 
